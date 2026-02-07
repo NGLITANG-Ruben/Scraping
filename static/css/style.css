@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&display=swap');
+
+ 
+
+/* * {
+  font-family: Outfit;
+} */
+
+.font-playfair {
+  font-family: Playfair !important;
+}
+
+
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f4;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+   
+}
+
+.column {
+  padding: 15px;
+  box-sizing: border-box; 
+  text-align: center;
+}
+
+h4 {
+  text-align: left;
+  color: gray;
+  padding: 0;
+  margin: 20px 0 0 0;
+  text-align: start;
+  align-items: start;
+}
+
+button {
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+a {
+  text-decoration: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* Style pour le floutage de fond */
+.blur-background {
+    filter: blur(5px);
+    pointer-events: none;
+    transition: filter 0.3s ease;
+}
+
+.modal-open {
+    overflow: hidden;
+}
+
+/* Animation pour l'apparition de la modal */
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.error-overlay {
+    animation: modalFadeIn 0.3s ease-out;
+}

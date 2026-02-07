@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCRAPING</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/error.css')}}">
+ 
+    
+</head>
+<body class="body-error">
+    <div class="error-overlay">
+      <img src="{{url_for('static', filename='img/img_error.JPG')}}" alt="">
+      <div class="error_container">
+        <div class="error-content">
+            <div class="error-icon">⚠️</div>
+            <div class="error-message">{{ message }}</div>
+        </div>
+        
+        <div class="button-container">
+            
+            {% if task_id %}
+            <button class="error-button continue-button" onclick="continueScraping()">Continuer le scraping</button>
+            {% else %}
+            <button class="error-button" onclick="window.history.back()">Retour</button>
+            {% endif %}
+        </div>
+      </div>
+        
+    </div>
+
+    <script>
+        function continueScraping() {
+            {% if task_id %}
+              window.location.href = "{{ url_for('continue_scraping', task_id=task_id) }}";
+            {% endif %}
+        }
+        
+        // Empêcher le clic en dehors de la modal de la fermer
+        document.querySelector('.error-overlay').addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+        
+        // Fermer la modal en cliquant sur le fond
+        document.body.addEventListener('click', function() {
+            window.history.back();
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

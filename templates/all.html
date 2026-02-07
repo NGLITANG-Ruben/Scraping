@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCRAPING</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/left-side.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/middle-side.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/right-side.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/entete.css') }}">
+    <link rel="stylesheet" href="{{url_for('static', filename='css/dashboard.css')}}">
+    <link rel="stylesheet" href="{{url_for('static', filename='css/contact.css')}}">
+</head>
+<body>
+    <div class="entete">
+        <div class="logo"><span><i><b>N-Logo</b></i></span></div>
+        <div class="nav_items">
+            <ul>
+                <li class="dropdown">
+                    <a class="principal_item" href="{{url_for('home')}}" id="help-link">Fichier</a>
+                    <div class="dropdown-content" id="help-dropdown">
+                        <a class="item_dropdown" href="#">Nouveau Fichier</a>
+                        <a class="item_dropdown" href="#">Fichier Existant</a>
+                        <a class="item_dropdown" href="#">Enregistrer</a>
+                        <a class="item_dropdown" href="#">Fermer</a>
+                        <a class="item_dropdown" href="#"></a>
+                    </div>
+                </li>
+                 
+                <li><a class="principal_item" href="{{url_for('dashboard')}}">Editer</a></li>
+               
+                 
+                <li class="dropdown">
+                    <a class="principal_item" href="#" id="help-link">Communauté</a>
+                    <div class="dropdown-content" id="help-dropdown">
+                        <a class="item_dropdown" href="#">Télégram</a>
+                        <a class="item_dropdown" href="#">Youtube</a>
+                        <a class="item_dropdown" href="#">WhatsApp</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a class="principal_item" href="#" id="help-link">Infos</a>
+                    <div class="dropdown-content" id="help-dropdown">
+                        <a class="item_dropdown" href="#">Tutoriel</a>
+                        <a class="item_dropdown" href="#">Documentation</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a class="principal_item" href="#" id="help-link">Aides</a>
+                    <div class="dropdown-content" id="help-dropdown">
+                        <a class="item_dropdown" href="#">A propos</a>
+                        <a class="item_dropdown" href="#">Avis</a>
+                        <a class="item_dropdown" href="#">Commentaires</a>
+                        <a class="item_dropdown" href="#" id="contact-link">Contact</a>
+                    </div>
+                </li>
+                
+            </ul>
+        </div>
+    </div>
+    <div class="container">
+        <!-- Colonne de gauche - Paramètres -->
+        <section class="column left-column">
+            <h3 class="parametre-scraping">⚙️ Paramètres</h2>
+            <ul class="elements">
+                <li class="first-child element"><a href="{{url_for('home')}}"><img src="{{ url_for('static', filename='img/addIcon.svg') }}" alt=""> Site Simple</a></li>
+                <li class="element"><a href="#"><img src="{{ url_for('static', filename='img/addIcon.svg') }}" alt=""> Site Paginé</a></li>
+                <li class="element"><a href="#"><img src="{{ url_for('static', filename='img/listIcon.svg') }}" alt=""> Site des Tableaux</a></li>
+                <li class="element"><a href="{{url_for('dashboard')}}"><img src="{{ url_for('static', filename='img/dashboardIcon.svg') }}" alt=""> Tableau De Board</a></li>
+            </ul>
+        </section>
+
+        {% block content %}
+         
+    
+        {% endblock %}
+    
+    </div>
+
+    <!-- Formulaire de contact (masqué par défaut) -->
+    <div id="form-overlay" class="overlay">
+        <div class="form-container">
+            <h2 class="titre_contact">Contactez-nous</h2>
+            <form action="/contact" method="post">
+                <label for="nom">Nom :</label>
+                <input type="text" id="nom" name="nom" required><br><br>
+
+                <label for="email">Email :</label>
+                <input type="email" id="email" name="email" required><br><br>
+
+                <label for="message">Message :</label>
+                <textarea id="message" name="message" rows="4" required></textarea><br><br>
+
+                <div class="button_contact">
+                  <button type="submit">Envoyer</button>
+                  <button type="button" id="close-form">Fermer</button>
+                </div>
+                
+            </form>
+        </div>
+    </div>
+
+    
+    <script src="{{ url_for('static', filename='js/contact.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/entete.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

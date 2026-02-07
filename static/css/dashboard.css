@@ -1,0 +1,201 @@
+.dashboard_section {
+  width: 80%;
+  height: 95vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  margin: 0px; 
+  padding: 0px;
+  overflow: hidden;
+  background-color: white;
+}
+
+.titre_dashboard {
+  width: 90%;
+  padding: 20px 30px 0px 0px;
+  justify-content: start;
+  align-items: start;
+}
+
+.titre_dashboard h2 {
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.titre_dashboard .description {
+  width: 80%;
+  font-size: 14px;
+  color: gray;
+}
+
+.dashboard_section .elements_dashboard {
+  display: flex;
+  flex-direction: row;
+  align-items: start;
+  justify-content: space-between;
+  width: 78%;
+  padding: 0;
+  margin: 20px 150px 20px 0;
+}
+
+.dashboard_section .elements_dashboard .element {
+  border: 1px solid rgba(210, 210, 211, 0.801);
+  border-radius: 4px;
+  width: 200px;
+  height: 11.5vh;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgba(235, 235, 235, 0.801);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.elements_dashboard .element .icon {
+  padding: 10px;
+  margin: 10px 13px;
+  border-radius: 3px;
+  background-color: rgba(220, 220, 221, 0.801);
+}
+
+.elements_dashboard .element .titre {
+  color: rgba(41, 74, 134, 0.801);
+  font-size: 16px;
+   
+}
+
+.elements_dashboard .element .nombre {
+   
+  font-size: 17px;
+  font-weight: bold;
+  color: rgb(59, 59, 59);
+}
+
+.dashboard_section .titre_tableau_principal {
+  align-items: start;
+  text-align: start;
+  justify-content: start;
+  font-weight: 400;
+  color: gray;
+  width: 90%;
+  padding: 0px 30px 0px 0px;
+  font-size: x-large;
+}
+
+ 
+
+.tableau_principal {
+  background-color: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;   
+  max-height: 270px;  
+  
+  width: 78%;
+  padding: 0;
+  margin: 0px 150px 20px 0;
+ 
+}
+
+.tableau_principal table tbody tr {
+  overflow-y: scroll; 
+ 
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  padding: 6px 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+    
+}
+
+th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+  color: rgb(92, 92, 92);
+}
+
+.nom_scrap a {
+  color: black;
+}
+
+td:nth-child(2) {
+  overflow-x: scroll;
+  max-width: 200px;
+   
+}
+
+td:nth-child(4), th:nth-child(4) {
+  text-align: center;
+  max-width: 150px;
+}
+
+td:nth-child(5) {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.etat_scrap {
+  padding: 6px 10px;
+  border-radius: 14px;
+  border: none;
+}
+
+.etat_scrap.succes {
+  background-color: rgb(184, 230, 183);
+  color: green;
+}
+
+.etat_scrap.en_attente {
+  background-color: rgb(245, 245, 129);
+  color: rgb(221, 149, 16);
+}
+
+td:nth-child(5), th:nth-child(5){
+  text-align: center;
+  max-width: 150px;
+}
+
+tbody tr:nth-child(odd) {
+  background-color: #f9f9f9;
+}
+
+tbody tr:hover {
+  background-color: #e9e9e9;
+}
+
+.gestion_scrap .update {
+  padding: 6px 8px;
+  border-radius: 5px;
+  border: 1px solid gray;
+}
+
+.gestion_scrap .update.modification {
+  background-color: rgba(220, 220, 221, 0.801);
+  color: rgba(39, 39, 39, 0.801);
+}
+
+.gestion_scrap .update.modification:hover {
+  background-color: rgba(220, 220, 221, 0.801);
+}
+
+.gestion_scrap .update.suppression {
+  background-color: rgba(220, 220, 221, 0.801);
+  color: rgba(39, 39, 39, 0.801);
+}
+
+.gestion_scrap .update.suppression:hover {
+  background-color: rgba(220, 220, 221, 0.801);
+}
+
+.gestion_scrap .update a {
+  color: black;
+}

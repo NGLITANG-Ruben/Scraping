@@ -1,0 +1,94 @@
+{% extends "all.html" %}
+
+{% block content %}
+<section class="dashboard_section">
+  <div class="titre_dashboard">
+    <h2>Tableau de Bord</h2>
+    <p class="description">
+      Lorem ipsum dolor sit amet consectetur, adipisicing elit. Architecto, tempore rerum maxime cum vel similique impedit. Officiis voluptatibus, placeat quis cumque perspiciatis,  
+    </p>
+  </div>
+  <div class="elements_dashboard">
+    <div class="element">
+      <div class="icon"><img src="{{url_for('static', filename='img/addIcon.svg')}}" alt=""></div>
+      <div class="titre_nombre">
+        <div class="titre">Dernier mise à jour</div>
+        <div class="nombre">{{date}}/{{mois}}/{{annee}} </div>
+      </div>
+    </div>
+    <div class="element">
+      <div class="icon"><img src="{{url_for('static', filename='img/dashboardIcon.svg')}}" alt=""></div>
+      <div class="titre_nombre">
+        <div class="titre">Nombre De Sites Visités</div>
+        <div class="nombre">{{ tasks|length }}</div>
+      </div>
+    </div>
+    <div class="element">
+      <div class="icon"><img src="{{url_for('static', filename='img/listIcon.svg')}}" alt=""></div>
+      <div class="titre_nombre">
+        <div class="titre">Fichiers Téléchargés</div>
+        <div class="nombre">{{ tasks|selectattr('status', 'equalto', 'completed')|list|length }}</div>
+      </div>
+    </div>
+    <div class="element">
+      <div class="icon"><img src="{{url_for('static', filename='img/badgeIcon.svg')}}" alt=""></div>
+      <div class="titre_nombre">
+        <div class="titre">En Attente de telechargement</div>
+        <div class="nombre">{{ tasks|selectattr('status', 'equalto', 'pending')|list|length }}</div>
+      </div>
+    </div>
+  </div>
+  <h2 class="titre_tableau_principal">Fichiers Recents</h2>
+  <div class="tableau_principal">
+    <table>
+      <thead>
+        <tr>
+          <th>Noms du Fichier</th>
+          <th>Url du site</th>
+          <th>Date & Heure</th>
+          <th>Etat du scrap</th>
+          <th>Editer</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for task in tasks %}
+        <tr>
+          <td class="nom_scrap">
+            {% if task['status'] == 'completed' %}
+              <a href="{{ url_for('view_file', task_id=task['id']) }}">{{ task['filename'] }}</a>
+            {% else %}
+              //
+            {% endif %}
+          </td>
+          <td class="lien_scrap">{{ task['url'] }}</td>
+          <td class="data_scrap">{{ task['timestamp'] }}</td>
+          <td class="">
+            {% if task['status'] == 'completed' %}
+              <button class="etat_scrap succes">succès</button>
+            {% else %}
+              <button class="etat_scrap en_attente">en attente</button>
+            {% endif %}
+          </td>
+          <!-- Assurez-vous que les URLs des boutons sont correctes -->
+          <td class="gestion_scrap">
+              
+              {% if task['status'] == 'completed' %}
+              <button class="update modification">
+                  <a href="{{ url_for('view_file', task_id=task['id']) }}">Voir ... ➚</a>
+              </button> 
+              {% else %}
+              <button class="update modification">
+                  <a href="{{ url_for('continue_scraping', task_id=task['id']) }}">continuer</a>
+              </button>
+              {% endif %}
+              <button class="update suppression">
+                  <a href="{{ url_for('delete_task', task_id=task['id']) }}">Supprimer</a>
+              </button>
+          </td>
+        </tr>
+        {% endfor %} 
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

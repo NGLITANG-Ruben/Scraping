@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCRAPING</title>
+        <link rel="stylesheet" href="{{url_for('static', filename='css/view_file.css')}}">
+</head>
+<body class="body-view">
+  <div class="view-overlay">
+    <img src="{{url_for('static', filename='img/img_view_file.JPG')}}" alt="">
+    <div class="view-container">
+      <button class="back-button" onclick="window.history.back()">➚</button>
+      <h2>Contenu du fichier</h2>
+      
+      {% if file_content %}
+        <div class="content-item">{{ file_content }}</div>
+      {% else %}
+        <p>Aucun contenu extrait disponible.</p>
+      {% endif %}
+    </div>
+  </div>
+    
+</body>
+</html>

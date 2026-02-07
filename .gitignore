@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# Environnements virtuels
+venv/
+env/
+ENV/
+.vscode/
+
+# Flask
+instance/
+*.db
+*.sqlite3
+
+# Fichiers sensibles
+.env
+.secrets
+config.py  # Si contient des mots de passe
+
+# Système
+.DS_Store
+Thumbs.db

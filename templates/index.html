@@ -1,0 +1,181 @@
+{% extends "all.html" %}
+ 
+
+{% block content %}
+<!-- Colonne centrale - Formulaires -->
+<section class="column middle-column">
+
+    <!-- Formulaire 1: Récupération du HTML -->
+    <h3 class="titre-scraping">Lancer le scraping</h2>
+    <form class="first-form" action="/" method="post">
+        <input type="hidden" name="task_id" value="{{ task_id }}">
+        <h4 class="titre-info">Informations sur le site cible</h4>
+        <div class="div-url">
+            <input type="text" name="url-input" id="url-input" 
+                    placeholder='URL du site cible : "https://www.google.com/"' 
+                    value="{{ prefill_url or request.form.get('url-input', '') }}" required>
+            <button type="submit" name="action" value="get_html" class="button-submit">➚</button>
+        </div>
+    </form>
+
+    <!-- Formulaire 2: Extraction des conteneurs -->
+        
+    <form action="/" method="post">
+        <input type="hidden" name="task_id" value="{{ task_id }}">
+        <h4 class="titre-info">Informations sur les conteneurs à scraper</h4>
+        <input type="text" name="balise_container" id="balise_container" 
+                placeholder="Ex: div, article, section" 
+                value="{{ request.form.get('balise_container', '') }}">
+        <input type="text" name="classe_container" id="classe_container" 
+                placeholder="Ex: container, main-content" 
+                value="{{ request.form.get('classe_container', '') }}">
+        <input type="hidden" name="html_content" value="{{ html_content }}">
+        <input type="hidden" name="url-input" value="{{ request.form.get('url-input', '') }}">
+        <button class="button-submit" type="submit" name="action" value="extract_containers">➚</button>
+    </form>
+    
+
+    <!-- Formulaire 3: Extraction des éléments textuels -->
+
+    <form action="/" method="post">
+        <input type="hidden" name="task_id" value="{{ task_id }}">
+        <h4 class="titre-info">Informations sur les éléments à scraper</h4>
+        <div class="elements-container-cible">
+            <div class="element-container">
+                <input type="text" name="element_tag_one" placeholder="Balise (ex: h3)" value="{{ request.form.get('element_tag_one', '') }}">
+                <input type="text" name="element_class_one" placeholder="Classe (ex: nom-prenom)" value="{{ request.form.get('element_class_one', '') }}">
+            </div>
+            <div class="element-container">
+                <input type="text" name="element_tag_two" placeholder="Balise (ex: span)" value="{{ request.form.get('element_tag_two', '') }}">
+                <input type="text" name="element_class_two" placeholder="Classe (ex: telephone)" value="{{ request.form.get('element_class_two', '') }}">
+            </div>
+            <div class="element-container third-element">
+                <input type="text" id="element_tag_three" name="element_tag_three" placeholder="Balise du 3e élément">
+                <input type="text" id="element_class_three" name="element_class_three" placeholder="Classe du 3e élément" > 
+            </div>
+            <div class="element-container four-element">
+                <input type="text"  id="element_tag_four" name="element_tag_four" placeholder="Balise du 4e élément" >
+                <input type="text" id="element_class_four" name="element_class_four" placeholder="Classe du 4e élément" > 
+            </div>
+            <div class="element-container five-element">
+                <input type="text" id="element_tag_five" name="element_tag_five" placeholder="Balise du 5e élément" >
+                <input type="text" id="element_class_five" name="element_class_five" placeholder="Classe du 5e élément" > 
+            </div>
+            <!-- Ajoutez plus de champs si nécessaire -->
+        </div>
+        
+        <div class="div-button-valide">
+            <input type="hidden" name="html_content" value="{{ html_content }}">
+            <input type="hidden" name="html_content_container" value="{{ html_content_container }}">
+            <input type="hidden" name="url-input" value="{{ request.form.get('url-input', '') }}">
+            <button type="submit" name="action" value="extract_text_elements" class="button-elements-valides">Extraire</button>
+        </div>
+    </form>
+
+
+    <!-- Formulaire 4: Téléchargement du fichier -->
+    
+    <!-- Dans index.html, modifiez le formulaire de téléchargement -->
+    <form action="/download" method="post">
+        <input type="hidden" name="task_id" value="{{ task_id }}">
+        <h4 class="titre-info">Nom du fichier et extension</h4>
+        <div class="path-div">
+            
+        </div>
+        <div class="file-name-div">
+                <input type="text" id="file_name" name="file_name" 
+                    placeholder="Nom du fichier (sans extension)" 
+                    value="{{ request.form.get('file_name', 'Données_scrap') }}" required>
+            <label class="extension" for="file_extension">Format du fichier</label>
+            <select class="extension-choice" name="file_extension" id="file_extension">
+                <option value=".csv">.csv</option>
+                <option value=".json">.json</option>
+                <option value=".xlsx">.xlsx</option>
+                <option value=".txt" selected>.txt</option>
+            </select>
+        </div>
+        <div class="div-button-telechargement">
+            <input type="hidden" name="html_content" value="{{ html_content }}">
+            <input type="hidden" name="url-input" value="{{ url }}">
+            <input type="hidden" name="task_id" value="{{ task_id }}">
+            <input type="hidden" name="extracted_content" value="{{ '\n'.join(extracted_content) if extracted_content else '' }}">
+            <button class="button-telechargement" type="submit" name="action" value="download_file">Télécharger</button>
+        </div>
+        
+    </form>
+
+    <!-- <form method="post" action="{{ url_for('download') }}">
+        <input type="hidden" name="html_content" value="{{ html_content }}">
+        <input type="hidden" name="url-input" value="{{ url }}">
+        <input type="hidden" name="task_id" value="{{ task_id }}">
+        <input type="text" name="filename" placeholder="Enter filename (optional)">
+        <button type="submit">Download HTML</button>
+    </form> -->
+        
+</section>
+
+<!-- Colonne de droite - Résultats -->
+<section class="column right-column">
+    <h3 class="titre-resultat">Résultat HTML</h2>
+    
+    <!-- Affichage du HTML complet -->
+    {% if not html_content_container %}
+            
+            <div class="result">
+                <p>Le code HTML complet du site est :</p>
+                {% if html_content %}
+                    <pre>{{ html_content }}</pre>
+                {% elif error %}
+                    <p class="error">{{ error }}</p>
+                {% else %}
+                    <p>Entrez une URL pour récupérer le code HTML.</p>
+                {% endif %}
+            </div>
+            
+    {% endif %}
+    
+    <!-- Affichage des conteneurs -->
+    {% if html_content %}
+        <div class="result">
+            <p>Le code HTML des conteneurs cibles :</p>
+            {% if html_content_container %}
+                <pre>{{ html_content_container }}</pre>
+            {% elif error_container %}
+                <p class="error">{{ error_container }}</p>
+            {% else %}
+                <p>Entrez une balise et une classe pour extraire les conteneurs.</p>
+            {% endif %}
+        </div>
+    {% endif %}
+    
+    <!-- Affichage du contenu extrait -->
+    {% if html_content_container %}
+        <div class="result">
+            <p>Contenu extrait :</p>
+            {% if extracted_content %}
+                <ul>
+                    {% for item in extracted_content %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            {% elif error_elements %}
+                <p class="error">{{ error_elements }}</p>
+            {% else %}
+                <p>Aucun contenu extrait.</p>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {% if download_error %}
+        <p class="error">{{ download_error }}</p>
+    {% endif %}
+
+
+    {% if message_succes %}
+        <p class="message_succes">{{ message_succes }}</p>
+    {% endif %}
+</section>
+
+{% endblock %}
+    
+  
